@@ -17,6 +17,10 @@ Install by double-clicking the `.deb` file with GDebi, or from the terminal:
 
 Pin the package so future system updates do not overwrite it (see Pin section below).
 
+To activate the newly installed applet, run this command in the terminal (or log out, then login):
+
+    nohup budgie-panel --replace >/dev/null 2>&1 &
+
 ## Apply from Source
 
 Clone this repository and download the Ubuntu 24.04 source package (requires `deb-src` enabled in apt):
