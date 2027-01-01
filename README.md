@@ -51,11 +51,19 @@ Reload the panel (or log out and back in):
 
 ## Pinning (Prevent Updates)
 
-Create `/etc/apt/preferences.d/budgie-weathershow-applet`:
+Create the pin **file** `/etc/apt/preferences.d/budgie-weathershow-applet` (not a folder, and no file extension):
 
+    sudo tee /etc/apt/preferences.d/budgie-weathershow-applet >/dev/null <<'EOF'
     Package: budgie-weathershow-applet
     Pin: version 1.8.0-1build3+4
     Pin-Priority: 1001
+    EOF
+
+Verify the pin is active:
+
+    apt-cache policy budgie-weathershow-applet
+
+GUI / mouse alternative: Open `/etc/apt/preferences.d` with administrator permissions in your file manager (for example, `admin:///etc/apt/preferences.d` where supported), create a new text file named `budgie-weathershow-applet`, paste the three lines above, and save.
 
 ## Revert to Stock
 
