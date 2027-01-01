@@ -7,11 +7,28 @@ Patches for budgie-extras 1.8.0-1build3 on Ubuntu 24.04 (noble). Code edits, pat
 - 02-city-state-forecast-link.patch: Uses WeatherShowFunctions.get_matches (stripping ", US") for the clickable bottom forecast link opening https://openweathermap.org/city/<citycode>, and sets the panel hover tooltip to the City, State.
 - archive/02-full-forecast-link-v1.patch: Earlier iteration that added a static Full Forecast link. Kept for reference.
 
-## Apply
-From inside budgie-extras-1.8.0/:
+## Quick Install (Pre-built .deb)
 
-    patch -p1 < /path/to/budgie-weathershow-patches/01-weathershow-bugfixes.patch
-    patch -p1 < /path/to/budgie-weathershow-patches/02-city-state-forecast-link.patch
+For Ubuntu 24.04 (noble, amd64) users who do not want to build from source, download `budgie-weathershow-applet_1.8.0-1build3+4_amd64.deb` from the [Releases](https://github.com/brotagen/budgie-weathershow-patches/releases/tag/v1.8.0-1build3%2B4) page. This build includes both `01-weathershow-bugfixes.patch` and `02-city-state-forecast-link.patch`.
+
+Install by double-clicking the `.deb` file with GDebi, or from the terminal:
+
+    sudo apt install ./budgie-weathershow-applet_1.8.0-1build3+4_amd64.deb
+
+Pin the package so future system updates do not overwrite it (see Pin section below).
+
+## Apply from Source
+
+Clone this repository and download the Ubuntu 24.04 source package (requires `deb-src` enabled in apt):
+
+    git clone https://github.com/brotagen/budgie-weathershow-patches.git
+    apt source budgie-extras
+    cd budgie-extras-1.8.0
+
+Apply either or both patches:
+
+    patch -p1 < ../budgie-weathershow-patches/01-weathershow-bugfixes.patch
+    patch -p1 < ../budgie-weathershow-patches/02-city-state-forecast-link.patch
 
 ## Build & Pin
 
