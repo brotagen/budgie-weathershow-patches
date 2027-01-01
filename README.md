@@ -73,6 +73,7 @@ GUI / mouse alternative: Open `/etc/apt/preferences.d` with administrator permis
 ## Revert to Stock
 
 Remove the pin file (if present), refresh apt, downgrade to the stock package, and reload the panel:
+
     sudo rm -f /etc/apt/preferences.d/budgie-weathershow-applet
     sudo apt update
     sudo apt install --allow-downgrades budgie-weathershow-applet=1.8.0-1build3
