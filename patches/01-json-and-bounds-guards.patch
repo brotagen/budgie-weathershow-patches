@@ -1,6 +1,5 @@
-# Bugfixes only: OpenWeather JSON/network guards and currimages bounds checks
---- a/src/weathershow/WeatherShow.vala
-+++ b/src/weathershow/WeatherShow.vala
+--- a/budgie-weathershow/src/weathershow/WeatherShow.vala
++++ b/budgie-weathershow/src/weathershow/WeatherShow.vala
 @@ -480,13 +481,23 @@
  #endif
          }
@@ -117,8 +116,8 @@
              /* get nodes */
              var nodes = newroot.get_elements();
              int n_snapshots = 0;
---- a/src/desktop_weather/desktop_weather.vala
-+++ b/src/desktop_weather/desktop_weather.vala
+--- a/budgie-weathershow/src/desktop_weather/desktop_weather.vala
++++ b/budgie-weathershow/src/desktop_weather/desktop_weather.vala
 @@ -244,7 +244,13 @@
                      weatherlines[0]
                  ).concat(weatherlines[1]);
