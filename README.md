@@ -77,7 +77,7 @@ Check for an active pin first (a priority `1001` pin blocks downgrades), then re
     ls -la /etc/apt/preferences.d/budgie-weathershow-applet*
     sudo rm -f /etc/apt/preferences.d/budgie-weathershow-applet
     sudo apt update
-    sudo apt install budgie-weathershow-applet=1.8.0-1build3
+    sudo apt install --allow-downgrades budgie-weathershow-applet=1.8.0-1build3
     nohup budgie-panel --replace >/dev/null 2>&1 &
 
 ## Upstream & References
