@@ -1,0 +1,50 @@
+--- a/src/weathershow/WeatherShow.vala
++++ b/src/weathershow/WeatherShow.vala
+@@ -213,6 +213,7 @@
+     private string[] fc_stacknames;
+     private Gtk.Grid[] popover_subgrids; // pages
+     private Gtk.Grid popover_mastergrid; // real master
++    private Gtk.LinkButton forecast_link;
+     private string default_icon;
+     private string desktop_window;
+     private string color_window;
+@@ -1346,6 +1347,24 @@
+ 
+             popover_mastergrid.attach(leftbox, 0, 0, 1, 1);
+             popover_mastergrid.attach(rightbox, 2, 0, 1, 1);
++            forecast_link = new Gtk.LinkButton.with_label(
++                "https://openweathermap.org/city/" + (citycode ?? ""),
++                "Full Forecast"
++            );
++            forecast_link.activate_link.connect (() => {
++                string target = forecast_link.uri;
++                if (target != null && target != "") {
++                    try {
++                        var ctx = new GLib.AppLaunchContext();
++                        AppInfo.launch_default_for_uri(target, ctx);
++                    } catch (Error e) {
++                        warning("Failed to open forecast URL: %s", e.message);
++                    }
++                }
++                this.hide();
++                return true;
++            });
++            popover_mastergrid.attach(forecast_link, 0, 1, 3, 1);
+ 
+             this.add(popover_mastergrid);
+         }
+@@ -1459,8 +1478,14 @@
+             });
+ 
+             citycode = ws_settings.get_string("citycode");
++            if (forecast_link != null) {
++                forecast_link.uri = "https://openweathermap.org/city/" + citycode;
++            }
+             ws_settings.changed["citycode"].connect (() => {
+                 citycode = ws_settings.get_string("citycode");
++                if (forecast_link != null) {
++                    forecast_link.uri = "https://openweathermap.org/city/" + citycode;
++                }
+             });
+             dynamic_icon = ws_settings.get_boolean("dynamicicon");
+             ws_settings.changed["dynamicicon"].connect (() => {
