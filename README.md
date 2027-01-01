@@ -7,7 +7,7 @@ Reusable patches for budgie-extras 1.8.0-1build3 on Ubuntu 24.04 (noble).
    - Adds null and node-type guards for OpenWeather JSON/network responses in WeatherShow.vala.
    - Adds bounds checking and erro fallback when indexing currimages in desktop_weather.vala.
 2. 02-full-forecast-link.patch (optional)
-   - Adds a clickable Full Forecast link in the popover opening [https://openweathermap.org/city/](https://openweathermap.org/city/)<citycode>.
+   - Adds a clickable Full Forecast link in the popover opening https://openweathermap.org/city/<citycode>.
 
 ## Apply
 From inside budgie-extras-1.8.0/budgie-weathershow:
