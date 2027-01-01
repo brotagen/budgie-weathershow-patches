@@ -5,7 +5,7 @@ All patches and documentation in this repository were drafted with AI assistance
 ## Patch Revisions
 
 ### v2 (current)
-- Replaced the static Full Forecast link label with the resolved City, State name and set the panel hover tooltip to the city name only (02-city-state-forecast-link.patch).
+- Replaced the static Full Forecast link label with the resolved City, State name and set the panel hover tooltip to the City, State (02-city-state-forecast-link.patch).
 - Normalized 01-weathershow-bugfixes.patch headers so both patches apply with -p1 from budgie-extras-1.8.0/.
 - Archived the earlier static Full Forecast link patch at archive/02-full-forecast-link-v1.patch.
 
