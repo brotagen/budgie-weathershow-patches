@@ -1,3 +1,4 @@
+# Bugfixes only: OpenWeather JSON/network guards and currimages bounds checks
 --- a/src/weathershow/WeatherShow.vala
 +++ b/src/weathershow/WeatherShow.vala
 @@ -480,13 +481,23 @@
