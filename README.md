@@ -2,16 +2,16 @@
 
 Patches for budgie-extras 1.8.0-1build3 on Ubuntu 24.04 (noble). Code edits, patch diffs, and documentation in this repository were drafted with AI assistance and verified locally.
 
-## Layout
-- patches/01-json-and-bounds-guards.patch: Null and node-type guards for OpenWeather JSON/network responses in WeatherShow.vala, plus bounds checking and error fallback for currimages in desktop_weather.vala.
-- patches/02-city-state-forecast-link.patch: Replaces the static Full Forecast link label with the resolved City, State name (via WeatherShowFunctions.get_matches, stripping ", US") opening https://openweathermap.org/city/<citycode>, and sets the panel hover tooltip to the city name only.
+## Files
+- 01-weathershow-bugfixes.patch: Null and node-type guards for OpenWeather JSON/network responses in WeatherShow.vala, plus bounds checking and error fallback for currimages in desktop_weather.vala.
+- 02-city-state-forecast-link.patch: Uses WeatherShowFunctions.get_matches (stripping ", US") for the clickable bottom forecast link opening https://openweathermap.org/city/<citycode>, and sets the panel hover tooltip to the city name only.
 - archive/02-full-forecast-link-v1.patch: Earlier iteration that added a static Full Forecast link. Kept for reference.
 
 ## Apply
 From inside budgie-extras-1.8.0/:
 
-    patch -p1 < /path/to/budgie-weathershow-patches/patches/01-json-and-bounds-guards.patch
-    patch -p1 < /path/to/budgie-weathershow-patches/patches/02-city-state-forecast-link.patch
+    patch -p1 < /path/to/budgie-weathershow-patches/01-weathershow-bugfixes.patch
+    patch -p1 < /path/to/budgie-weathershow-patches/02-city-state-forecast-link.patch
 
 ## Build & Pin
 
