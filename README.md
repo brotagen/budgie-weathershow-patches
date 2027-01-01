@@ -24,3 +24,14 @@ Pin in /etc/apt/preferences.d/budgie-weathershow-applet:
     Package: budgie-weathershow-applet
     Pin: version 1.8.0-1build3+4
     Pin-Priority: 1001
+
+## Upstream & References
+
+These patches apply against `budgie-extras` 1.8.0-1build3 (Ubuntu 24.04 `noble`), originally maintained by Ubuntu Budgie under the GPL-3.0 license:
+
+- Upstream repository: https://github.com/UbuntuBudgie/budgie-extras
+- Ubuntu 24.04 source package: https://launchpad.net/ubuntu/noble/+source/budgie-extras
+
+### Attribution
+- `01-weathershow-bugfixes.patch` (Backport): I did not discover these bugs. This patch backports null-checking, JSON node-type guards, and `currimages` bounds checks from newer upstream `budgie-extras` releases to 1.8.0.
+- `02-city-state-forecast-link.patch` (Optional / Personal Preference): A custom UI tweak adding a clickable City, State forecast link and matching panel hover tooltip. Not an upstream bugfix.
