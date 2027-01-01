@@ -1,4 +1,5 @@
 # budgie-weathershow-applet patches (1.8.0 / Ubuntu 24.04)
+# brotagen and Gemini Helium
 
 Patches for budgie-extras 1.8.0-1build3 on Ubuntu 24.04 (noble). Code edits, patch diffs, and documentation in this repository were drafted with AI assistance and verified locally.
 
