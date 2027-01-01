@@ -13,17 +13,14 @@ Patches for budgie-extras 1.8.0-1build3 on Ubuntu 24.04 (noble). Code edits, pat
 
 For Ubuntu 24.04 (noble, amd64) users who do not want to build from source, download `budgie-weathershow-applet_1.8.0-1build3+4_amd64.deb` from the [Releases](https://github.com/brotagen/budgie-weathershow-patches/releases/tag/v1.8.0-1build3%2B4) page. This build includes both `01-weathershow-bugfixes.patch` and `02-city-state-forecast-link.patch`.
 
-Install by double-clicking the `.deb` file with GDebi, or from the terminal:
-
-    sudo apt install ./budgie-weathershow-applet_1.8.0-1build3+4_amd64.deb
-
-Pin the package (see below) so system updates do not overwrite it, then reload the panel (or log out and back in):
-
-    nohup budgie-panel --replace >/dev/null 2>&1 &
+1. **Install** (GUI via GDebi, or terminal):
+   `sudo apt install ./budgie-weathershow-applet_1.8.0-1build3+4_amd64.deb`
+2. **Pin:** follow [Pinning (Prevent Updates)](#pinning-prevent-updates).
+3. **Reload:** log out and back in, or run `nohup budgie-panel --replace >/dev/null 2>&1 &`.
 
 ## Apply from Source
 
-Clone this repository and download the Ubuntu 24.04 source package (requires `deb-src` enabled in apt):
+Clone this repository and download the Ubuntu 24.04 source package (requires `deb-src` enabled in apt; on Ubuntu 24.04, check **Software & Updates** or add `deb-src` to `Types:` in `/etc/apt/sources.list.d/ubuntu.sources`, then run `sudo apt update`):
 
     git clone https://github.com/brotagen/budgie-weathershow-patches.git
     apt source budgie-extras
@@ -34,7 +31,7 @@ Apply either or both patches:
     patch -p1 < ../budgie-weathershow-patches/01-weathershow-bugfixes.patch
     patch -p1 < ../budgie-weathershow-patches/02-city-state-forecast-link.patch
 
-## Build & Pin
+## Build & Install
 
 Install build dependencies (`dch` comes from `devscripts`):
 
@@ -47,7 +44,7 @@ Version, build, and install:
     dpkg-buildpackage -us -uc -b
     sudo apt install ../budgie-weathershow-applet_1.8.0-1build3+4_amd64.deb
 
-Reload the panel (or log out and back in):
+Pin the package (see [Pinning (Prevent Updates)](#pinning-prevent-updates)), then reload the panel (or log out and back in):
 
     nohup budgie-panel --replace >/dev/null 2>&1 &
 
@@ -64,6 +61,8 @@ Create the pin **file** `/etc/apt/preferences.d/budgie-weathershow-applet` (not 
 Verify the pin is active:
 
     apt-cache policy budgie-weathershow-applet
+
+Look for `1001` next to `1.8.0-1build3+4` (and `Candidate: 1.8.0-1build3+4`).
 
 GUI / mouse alternative: Open `/etc/apt/preferences.d` with administrator permissions in your file manager (for example, `admin:///etc/apt/preferences.d` where supported), create a new text file named `budgie-weathershow-applet` (no extension), paste only these three lines, and save:
 
