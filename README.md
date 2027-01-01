@@ -63,7 +63,11 @@ Verify the pin is active:
 
     apt-cache policy budgie-weathershow-applet
 
-GUI / mouse alternative: Open `/etc/apt/preferences.d` with administrator permissions in your file manager (for example, `admin:///etc/apt/preferences.d` where supported), create a new text file named `budgie-weathershow-applet`, paste the three lines above, and save.
+GUI / mouse alternative: Open `/etc/apt/preferences.d` with administrator permissions in your file manager (for example, `admin:///etc/apt/preferences.d` where supported), create a new text file named `budgie-weathershow-applet` (no extension), paste only these three lines, and save:
+
+    Package: budgie-weathershow-applet
+    Pin: version 1.8.0-1build3+4
+    Pin-Priority: 1001
 
 ## Revert to Stock
 
