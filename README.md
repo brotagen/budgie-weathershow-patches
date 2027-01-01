@@ -71,7 +71,10 @@ GUI / mouse alternative: Open `/etc/apt/preferences.d` with administrator permis
 
 ## Revert to Stock
 
-    sudo rm /etc/apt/preferences.d/budgie-weathershow-applet
+Check for an active pin first (a priority `1001` pin blocks downgrades), then remove it before reverting:
+
+    ls -la /etc/apt/preferences.d/budgie-weathershow-applet*
+    sudo rm -f /etc/apt/preferences.d/budgie-weathershow-applet
     sudo apt update
     sudo apt install budgie-weathershow-applet=1.8.0-1build3
     nohup budgie-panel --replace >/dev/null 2>&1 &
